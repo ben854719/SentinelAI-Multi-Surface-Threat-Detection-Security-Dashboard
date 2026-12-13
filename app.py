@@ -691,7 +691,8 @@ def home():
 
 @app.get("/mcp/status")
 def mcp_status():
-
+    return {"status": "ok"}
+    
 # ==================================================
 # MCP Server Endpoint.
 # ==================================================
