@@ -7,12 +7,12 @@
 #             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 #             padding: 24px;
 #             border-radius: 12px;
-#             border: 1px solid #1f2335;
+#             border: 1px solid #1f2335;;
 #             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 #         }
 #         .dashboard-header {
 #             text-align: left;
-#             border-bottom: 1px solid #1f2335;
+#             border-bottom: 1px solid #1f2335;;
 #             padding-bottom: 16px;
 #             margin-bottom: 24px;
 #             display: flex;
