@@ -17,12 +17,30 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, END
 from langsmith import Client
 from typing import TypedDict
+from fastapi.responses import FileResponse
 
 try:
     from mcp.server import MCPServer
     MCP_ENABLED = True
 except Exception:
     MCP_ENABLED = False
+
+@app.get("/dashboard")
+def dashboard():
+
+    html = (
+        create_dashboard()
+        .to_html(
+            full_html=True,
+            include_plotlyjs="cdn"
+        )
+    )
+
+    return HTMLResponse(html)
+
+@app.get("/security-dashboard")
+def security_dashboard():
+    return FileResponse("templates/index.html")
 
 # ============================================================
 # GEMINI
@@ -273,25 +291,6 @@ def create_dashboard():
     )
 
     return fig
-
-@app.get("/dashboard")
-def dashboard():
-
-    html = (
-        create_dashboard()
-        .to_html(
-            full_html=True,
-            include_plotlyjs="cdn"
-        )
-    )
-
-    return HTMLResponse(html)
-
-from fastapi.responses import FileResponse
-
-@app.get("/security-dashboard")
-def security_dashboard():
-    return FileResponse("templates/index.html")
 
 # ============================================================
 # AGENT STATE
