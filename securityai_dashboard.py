@@ -1,4 +1,3 @@
-# <!-- Container of the Dashboard -->
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
