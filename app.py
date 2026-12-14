@@ -10,20 +10,23 @@ import random
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, Request, Body
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, END
 from langsmith import Client
-from typing import TypedDict
+from typing import TypeDict
 from fastapi.responses import FileResponse
+
+app = FastAPI()
 
 try:
     from mcp.server import MCPServer
     MCP_ENABLED = True
 except Exception:
     MCP_ENABLED = False
+
 
 @app.get("/dashboard")
 def dashboard():
@@ -37,6 +40,7 @@ def dashboard():
     )
 
     return HTMLResponse(html)
+
 
 @app.get("/security-dashboard")
 def security_dashboard():
