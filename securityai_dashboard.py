@@ -209,6 +209,11 @@
 #         <div class="panel">
 #             <h3>Diagnostics Control</h3>
 #             <button class="action-btn" id="loadPacket">Load Diagnostic Packet</button>
+#              <button
+#              class="action-btn"
+#               onclick="triggerCriticalAlert()">
+#               Simulate Critical Attack
+#         </button>
 #             <div id="packet" style="margin-top: 10px;"></div>
 #             <div id="rulePath"></div>
 #         </div>
@@ -329,6 +334,21 @@
 #         }
 #         animate();
 #     }
+#    
+#   window.addEventListener('resize', () => {
+#   if (!container3d || !camera || !renderer) return;
+
+#    camera.aspect =
+#       container3d.clientWidth /
+#       container3d.clientHeight;
+
+#   camera.updateProjectionMatrix();
+
+#   renderer.setSize(
+#        container3d.clientWidth,
+#        container3d.clientHeight
+#    );
+# });
 # 
 #     window.triggerCriticalAlert = function() {
 #         isAlertActive = true;
