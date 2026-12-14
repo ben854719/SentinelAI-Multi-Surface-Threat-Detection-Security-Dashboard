@@ -2,12 +2,26 @@
 <html>
 <head>
     <title>SentinelAI</title>
+
+    <style>
+        /* all CSS here */
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
+
 <body>
 
-<div id="dashboard-container">
+</div>
 
-<style>
+<script>
+    // JavaScript
+</script>
+
+</body>
+</html>
+
 
 <div id="dashboard-container">
         <style>
@@ -227,10 +241,10 @@
              <h3>Diagnostics Control</h3>
              <button class="action-btn" id="loadPacket">Load Diagnostic Packet</button>
               <button>
-              class="action-btn"
-               onclick="triggerCriticalAlert()">
-               Simulate Critical Attack
-           </button>
+              <button class="action-btn"
+              onclick="triggerCriticalAlert()">
+              Simulate Critical Attack
+              </button>
              <div id="packet" style="margin-top: 10px;"></div>
              <div id="rulePath"></div>
          </div>
