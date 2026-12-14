@@ -274,6 +274,25 @@ def create_dashboard():
 
     return fig
 
+@app.get("/dashboard")
+def dashboard():
+
+    html = (
+        create_dashboard()
+        .to_html(
+            full_html=True,
+            include_plotlyjs="cdn"
+        )
+    )
+
+    return HTMLResponse(html)
+
+from fastapi.responses import FileResponse
+
+@app.get("/security-dashboard")
+def security_dashboard():
+    return FileResponse("templates/index.html")
+
 # ============================================================
 # AGENT STATE
 # ============================================================
