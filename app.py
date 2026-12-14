@@ -16,8 +16,8 @@ from plotly.subplots import make_subplots
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, END
 from langsmith import Client
-from typing import TypeDict
-from fastapi.responses import FileResponse
+from typing import TypedDict
+
 
 app = FastAPI()
 
