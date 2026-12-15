@@ -660,12 +660,6 @@ def health():
         "platform": "SentinelAI"
     }
 
-@app.get("/health")
-
-@app.get("/mcp/status")
-
-@app.get("/export/report")
-
 @app.get("/")
 def home():
 
@@ -721,15 +715,7 @@ def agent_ui():
     </html>
     """)
 
-@app.get("/mcp/status")
-def mcp_status():
-    return {"status": "ok"}
 
-@app.get("/mcp/status")
-def mcp_status():
-    return {
-        "status": "running"
-    }    
 # ==================================================
 # MCP Server Endpoint.
 # ==================================================
@@ -881,20 +867,4 @@ Run Full Investigation
 </html>
 
 """)
-
-@app.get("/agent-ui")
-def agent_ui():
-
-    return HTMLResponse("""
-    <html>
-    <body>
-
-    <h2>
-    SentinelAI Investigation Console
-    </h2>
-
-    </body>
-    </html>
-    """)
-
 
