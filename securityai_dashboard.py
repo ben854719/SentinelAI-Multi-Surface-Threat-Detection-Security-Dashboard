@@ -3,6 +3,6 @@ from fastapi.responses import FileResponse
 
 app = FastAPI()
 
-@app.get("/")
-async def home():
+@app.get("/security-dashboard")
+def security_dashboard():
     return FileResponse("templates/index.html")
