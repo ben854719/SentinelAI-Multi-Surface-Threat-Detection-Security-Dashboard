@@ -10,7 +10,7 @@ import random
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, Request, Body
-from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from langchain_google_genai import ChatGoogleGenerativeAI
