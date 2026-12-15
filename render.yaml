@@ -1,6 +1,1 @@
-services:
-  - type: web
-    name: sentinelai
-    env: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn security_dashboard:app --host 0.0.0.0 --port $PORT
+project-root/render.yaml
