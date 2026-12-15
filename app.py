@@ -838,33 +838,80 @@ def run_agent(
 def agent_ui():
 
     return HTMLResponse("""
-    <html>
-    <body>
+<html>
 
-    <h2>🛡️ SentinelAI Investigation Console</h2>
+<body style="font-family:Arial;padding:20px;">
 
-    <p>
-    Welcome to SentinelAI. Enter a cybersecurity investigation
-    request below and run a full analysis.
-    </p>
+<h2>🛡️ SentinelAI Investigation Console</h2>
+
+<p>
+Welcome to SentinelAI. Enter a cybersecurity investigation
+request below and run a full analysis.
+</p>
 
 <textarea
-name="prompt"
-rows="4"
-style="width:100%;">
+    id="prompt"
+    rows="6"
+    style="width:100%;"
+    placeholder="Example: Analyze phishing trends and identify highest risks">
 </textarea>
 
 <br><br>
 
-<button>
-Run Full Investigation
+<button onclick="runInvestigation()">
+    Run Full Investigation
 </button>
 
-</form>
+<button onclick="speakResponse()">
+    🔊 Speak Response
+</button>
+
+<br><br>
+
+<div id="response"
+     style="white-space:pre-wrap;
+            border:1px solid #ccc;
+            padding:15px;
+            min-height:200px;">
+Awaiting investigation...
+</div>
+
+<script>
+
+async function runInvestigation() {
+
+    const prompt =
+        document.getElementById("prompt").value;
+
+    const response =
+        await fetch("/agent", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(prompt)
+        });
+
+    const data = await response.json();
+
+    document.getElementById("response").innerText =
+        JSON.stringify(data, null, 2);
+}
+
+function speakResponse() {
+
+    const text =
+        document.getElementById("response").innerText;
+
+    const utterance =
+        new SpeechSynthesisUtterance(text);
+
+    speechSynthesis.speak(utterance);
+}
+
+</script>
 
 </body>
 
 </html>
-
 """)
-
