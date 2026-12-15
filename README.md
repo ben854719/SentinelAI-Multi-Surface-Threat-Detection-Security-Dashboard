@@ -10,7 +10,7 @@ SentinelAI combines AI-powered phishing detection, financial anomaly monitoring,
 
 ## 3D Dashboard:
 
-The 3D dashboard a responsive, real-time cybersecurity monitoring platform that visualises threats across multiple digital surfaces through interactive  3D security analytics. The dashboard continuously monitors email activity for phishing attacks, analyses banking and financial transactions for fraud and anomalous behavior, scans devices and websites for vulnerabilities and security risks, and correlates security events across all connected systems to provide a unified threat intelligence view. The application used 3D dashboard visualizations and intuitive user interface components, the platform enables users to identify emerging threats, investigate suspicious activities, monitor risk levels, and respond proactively to cybersecurity incidents through a single integrated security operations dashboard.
+The 3D dashboard a responsive, real-time cybersecurity monitoring platform that visualizes threats across multiple digital surfaces through interactive  3D security analytics. The dashboard continuously monitors email activity for phishing attacks, analyses banking and financial transactions for fraud and anomalous behavior, scans devices and websites for vulnerabilities and security risks, and correlates security events across all connected systems to provide a unified threat intelligence view. The application used 3D dashboard visualizations and intuitive user interface components, the platform enables users to identify emerging threats, investigate suspicious activities, monitor risk levels, and respond proactively to cybersecurity incidents through a single integrated security operations dashboard.
 
 ## Plotly Dashboard:
 
