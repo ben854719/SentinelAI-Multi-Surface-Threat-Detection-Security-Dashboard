@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelAI Security Operations Center</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+        }
+
+        header {
+            background: #161b22;
+            padding: 20px;
+            border-bottom: 2px solid #30363d;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 20px;
+        }
+
+        .metric {
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .critical {
+            border-left: 4px solid #ff4d4f;
+        }
+
+        .warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .healthy {
+            border-left: 4px solid #22c55e;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ SentinelAI Security Operations Center</h1>
+    <p>AI-Powered Cybersecurity Intelligence Platform</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Overall Security Posture</h2>
+        <h1 id="security-score">92%</h1>
+    </div>
+
+    <div class="grid">
+
+        <div class="metric critical">
+            <h3>Critical Threats</h3>
+            <p id="critical-threats">3</p>
+        </div>
+
+        <div class="metric warning">
+            <h3>Active Incidents</h3>
+            <p id="active-incidents">12</p>
+        </div>
+
+        <div class="metric healthy">
+            <h3>Protected Devices</h3>
+            <p id="devices">47</p>
+        </div>
+
+        <div class="metric healthy">
+            <h3>Security Posture</h3>
+            <p id="posture">Healthy</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Threat Intelligence Summary</h2>
+        <p id="intel">
+            Monitoring phishing activity, API exposures,
+            anomaly detection and active incidents.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>AI Recommendations</h2>
+        <ul>
+            <li>Enable MFA on privileged accounts</li>
+            <li>Patch critical vulnerabilities</li>
+            <li>Review suspicious login activity</li>
+            <li>Investigate financial anomalies</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Security Operations</h2>
+
+        <button onclick="alert('Threat Investigation Started')">
+            Run Investigation
+        </button>
+
+        <button onclick="alert('Critical Incident Simulated')">
+            Simulate Critical Attack
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>
