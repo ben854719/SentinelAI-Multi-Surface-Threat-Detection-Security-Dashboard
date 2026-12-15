@@ -556,17 +556,18 @@
          }
      }
 
-     function renderSystemStatus() {
-         if (systemStatusPanel && !isAlertActive) {
-             systemStatusPanel.innerHTML = `
-                 <h3>System Status</h3>
-                 <p>Mode: Autonomous Defence</p>
-                 <p>Policy: sentinel.production.v1</p>
-                 <p>Threat Engine: Active</p>
-                 <p>AI Copilot: Online</p>
-                 <p>Updated: ${new Date().toLocaleTimeString()}</p>
-              ;
-         }
+   function renderSystemStatus() {
+    if (systemStatusPanel && !isAlertActive) {
+        systemStatusPanel.innerHTML = `
+            <h3>System Status</h3>
+            <p>Mode: Autonomous Defence</p>
+            <p>Policy: sentinel.production.v1</p>
+            <p>Threat Engine: Active</p>
+            <p>AI Copilot: Online</p>
+            <p>Updated: ${new Date().toLocaleTimeString()}</p>
+        `;
+    }
+}
      }
  
      function verifyPacket(packet) { return true; }
