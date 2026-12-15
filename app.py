@@ -801,9 +801,6 @@ def dashboard():
 
     return HTMLResponse(html)
 
-# ============================================================
-# AGENT API
-# ============================================================
 
 # ============================================================
 # AGENT API
@@ -852,21 +849,18 @@ def run_agent(
 # ============================================================
 
 @app.get("/agent-ui")
-
 def agent_ui():
 
     return HTMLResponse("""
+    <html>
+    <body>
 
-<html>
+    <h2>🛡️ SentinelAI Investigation Console</h2>
 
-<body>
-
-<h2>
-SentinelAI Investigation Console
-</h2>
-
-<form method="post"
-      action="/agent-ui">
+    <p>
+    Welcome to SentinelAI. Enter a cybersecurity investigation
+    request below and run a full analysis.
+    </p>
 
 <textarea
 name="prompt"
