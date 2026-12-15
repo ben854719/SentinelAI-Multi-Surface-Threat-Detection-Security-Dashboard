@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,7 +37,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
         }
 
@@ -65,84 +66,130 @@
             padding: 12px 18px;
             border-radius: 6px;
             cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+            font-size: 14px;
         }
 
         button:hover {
             background: #1d4ed8;
+        }
+
+        .status-good {
+            color: #22c55e;
+        }
+
+        .status-warning {
+            color: #f59e0b;
+        }
+
+        .status-critical {
+            color: #ef4444;
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🛡️ SentinelAI Security Operations Center</h1>
-    <p>AI-Powered Cybersecurity Intelligence Platform</p>
-</header>
+    <header>
+        <h1>🛡️ SentinelAI Security Operations Center</h1>
+        <p>AI-Powered Cybersecurity Intelligence Platform</p>
+    </header>
 
-<div class="container">
+    <div class="container">
 
-    <div class="card">
-        <h2>Overall Security Posture</h2>
-        <h1 id="security-score">92%</h1>
-    </div>
-
-    <div class="grid">
-
-        <div class="metric critical">
-            <h3>Critical Threats</h3>
-            <p id="critical-threats">3</p>
+        <div class="card">
+            <h2>Overall Security Posture</h2>
+            <h1 id="security-score">92%</h1>
+            <p class="status-good">System Operational</p>
         </div>
 
-        <div class="metric warning">
-            <h3>Active Incidents</h3>
-            <p id="active-incidents">12</p>
+        <div class="grid">
+
+            <div class="metric critical">
+                <h3>Critical Threats</h3>
+                <p id="critical-threats">3</p>
+            </div>
+
+            <div class="metric warning">
+                <h3>Active Incidents</h3>
+                <p id="active-incidents">12</p>
+            </div>
+
+            <div class="metric healthy">
+                <h3>Protected Devices</h3>
+                <p id="devices">47</p>
+            </div>
+
+            <div class="metric healthy">
+                <h3>Security Posture</h3>
+                <p id="posture">Healthy</p>
+            </div>
+
         </div>
 
-        <div class="metric healthy">
-            <h3>Protected Devices</h3>
-            <p id="devices">47</p>
+        <div class="card">
+            <h2>Threat Intelligence Summary</h2>
+
+            <p id="intel">
+                Monitoring phishing activity, financial anomalies,
+                API exposures, suspicious devices and active incidents.
+            </p>
         </div>
 
-        <div class="metric healthy">
-            <h3>Security Posture</h3>
-            <p id="posture">Healthy</p>
+        <div class="card">
+            <h2>AI Recommendations</h2>
+
+            <ul>
+                <li>Enable MFA on privileged accounts</li>
+                <li>Patch critical vulnerabilities</li>
+                <li>Review suspicious login activity</li>
+                <li>Investigate financial anomalies</li>
+                <li>Reduce mean time to remediation</li>
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Security Operations</h2>
+
+            <button onclick="alert('Threat Investigation Started')">
+                🔍 Run Investigation
+            </button>
+
+            <button onclick="alert('Critical Incident Simulated')">
+                🚨 Simulate Critical Attack
+            </button>
+
+            <button onclick="window.location.href='/threat-sphere'">
+                🛡️ Open 3D Threat Intelligence Sphere
+            </button>
+
+            <button onclick="window.location.href='/dashboard'">
+                📊 Open Analytics Dashboard
+            </button>
+
+        </div>
+
+        <div class="card">
+            <h2>Platform Navigation</h2>
+
+            <button onclick="window.location.href='/agent-ui'">
+                🤖 Agent Console
+            </button>
+
+            <button onclick="window.location.href='/health'">
+                ❤️ Platform Status
+            </button>
+
+            <button onclick="window.location.href='/mcp/status'">
+                🔗 MCP Status
+            </button>
         </div>
 
     </div>
-
-    <div class="card">
-        <h2>Threat Intelligence Summary</h2>
-        <p id="intel">
-            Monitoring phishing activity, API exposures,
-            anomaly detection and active incidents.
-        </p>
-    </div>
-
-    <div class="card">
-        <h2>AI Recommendations</h2>
-        <ul>
-            <li>Enable MFA on privileged accounts</li>
-            <li>Patch critical vulnerabilities</li>
-            <li>Review suspicious login activity</li>
-            <li>Investigate financial anomalies</li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <h2>Security Operations</h2>
-
-        <button onclick="alert('Threat Investigation Started')">
-            Run Investigation
-        </button>
-
-        <button onclick="alert('Critical Incident Simulated')">
-            Simulate Critical Attack
-        </button>
-
-    </div>
-
-</div>
 
 </body>
+
 </html>
