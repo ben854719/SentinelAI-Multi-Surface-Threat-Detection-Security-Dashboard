@@ -294,7 +294,21 @@ def create_dashboard():
 
     return fig
 
+# ============================================================
+# 3D THREAT SPHERE
+# ============================================================
 
+@app.get("/threat-sphere")
+def threat_sphere():
+
+    fig = create_threat_sphere()
+
+    return HTMLResponse(
+        fig.to_html(
+            full_html=True,
+            include_plotlyjs="cdn"
+        )
+    )
 
 # ============================================================
 # AGENT STATE
@@ -657,18 +671,28 @@ def health():
 def home():
 
     return HTMLResponse("""
-    <h1>
-    SentinelAI Platform
-    </h1>
+    <h1>SentinelAI Platform</h1>
 
     <a href="/dashboard">
-    Dashboard
+        Analytics Dashboard
+    </a>
+
+    <br><br>
+
+    <a href="/security-dashboard">
+        Security Operations Center
+    </a>
+
+    <br><br>
+
+    <a href="/threat-sphere">
+        🛡️ 3D Threat Intelligence Sphere
     </a>
 
     <br><br>
 
     <a href="/agent-ui">
-    Agent Console
+        Agent Console
     </a>
     """)
 
@@ -702,13 +726,6 @@ def agent_ui():
 
     </body>
     </html>
-    """)
-
-@app.get("/")
-def home():
-
-    return HTMLResponse("""
-    <h1>Hello</h1>
     """)
 
 @app.get("/mcp/status")
