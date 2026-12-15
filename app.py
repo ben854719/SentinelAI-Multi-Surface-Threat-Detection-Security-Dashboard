@@ -19,32 +19,12 @@ from langsmith import Client
 from typing import TypedDict
 
 
-app = FastAPI()
-
 try:
     from mcp.server import MCPServer
     MCP_ENABLED = True
 except Exception:
     MCP_ENABLED = False
 
-
-@app.get("/dashboard")
-def dashboard():
-
-    html = (
-        create_dashboard()
-        .to_html(
-            full_html=True,
-            include_plotlyjs="cdn"
-        )
-    )
-
-    return HTMLResponse(html)
-
-
-@app.get("/security-dashboard")
-def security_dashboard():
-    return FileResponse("templates/index.html")
 
 # ============================================================
 # GEMINI
