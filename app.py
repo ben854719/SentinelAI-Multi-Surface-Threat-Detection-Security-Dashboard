@@ -678,12 +678,6 @@ def home():
 
     <br><br>
 
-    <a href="/security-dashboard">
-        Security Operations Center
-    </a>
-
-    <br><br>
-
     <a href="/threat-sphere">
         🛡️ 3D Threat Intelligence Sphere
     </a>
