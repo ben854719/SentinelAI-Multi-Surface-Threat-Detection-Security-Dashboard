@@ -17,8 +17,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, END
 from langsmith import Client
 from typing import TypedDict
-from threat_sphere import create_threat_sphere
-
+from security_3d_dashboard import create_threat_sphere
 
 try:
     from mcp.server import MCPServer
