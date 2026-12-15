@@ -295,22 +295,6 @@ def create_dashboard():
     return fig
 
 # ============================================================
-# 3D THREAT SPHERE
-# ============================================================
-
-@app.get("/threat-sphere")
-def threat_sphere():
-
-    fig = create_threat_sphere()
-
-    return HTMLResponse(
-        fig.to_html(
-            full_html=True,
-            include_plotlyjs="cdn"
-        )
-    )
-
-# ============================================================
 # AGENT STATE
 # ============================================================
 
@@ -649,6 +633,21 @@ agent_app = builder.compile()
 
 app = FastAPI()
 
+# ============================================================
+# 3D THREAT SPHERE
+# ============================================================
+
+@app.get("/threat-sphere")
+def threat_sphere():
+
+    fig = create_threat_sphere()
+
+    return HTMLResponse(
+        fig.to_html(
+            full_html=True,
+            include_plotlyjs="cdn"
+        )
+    )
 # ============================================================
 # HEALTH CHECK
 # ============================================================
