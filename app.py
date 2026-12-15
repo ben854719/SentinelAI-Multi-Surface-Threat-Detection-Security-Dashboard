@@ -10,13 +10,14 @@ import random
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, Request, Body
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, END
 from langsmith import Client
 from typing import TypedDict
+from threat_sphere import create_threat_sphere
 
 
 try:
@@ -175,106 +176,126 @@ def create_dashboard():
 
     fig = make_subplots(
         rows=3,
-        cols=2
+        cols=2,
+        subplot_titles=(
+            "Cyber Risk",
+            "Phishing Activity",
+            "Critical Vulnerabilities",
+            "Financial Risk",
+            "Active Incidents",
+            "Security Posture"
+        )
     )
 
     fig.add_trace(
-
         go.Scatter(
             x=df["Date"],
             y=df["Overall_Cyber_Risk"],
+            mode="lines",
+            line=dict(color="red", width=3),
             name="Cyber Risk"
         ),
-
         row=1,
         col=1
     )
 
     fig.add_trace(
-
         go.Bar(
             x=df["Date"],
             y=df["Phishing_Attempts"],
-            name="Phishing"
+            name="Phishing Attempts",
+            marker_color="orange"
         ),
-
         row=1,
         col=2
     )
 
     fig.add_trace(
-
         go.Bar(
             x=df["Date"],
             y=df["Blocked_Phishing"],
-            name="Blocked"
+            name="Blocked Phishing",
+            marker_color="green"
         ),
-
         row=1,
         col=2
     )
 
     fig.add_trace(
-
         go.Scatter(
             x=df["Date"],
             y=df["Critical_Vulnerabilities"],
-            name="Critical"
+            mode="lines+markers",
+            name="Critical Vulnerabilities",
+            line=dict(color="yellow")
         ),
-
         row=2,
         col=1
     )
 
     fig.add_trace(
-
         go.Scatter(
             x=df["Date"],
             y=df["Financial_Risk_Score"],
-            name="Financial"
+            mode="lines",
+            name="Financial Risk",
+            line=dict(color="cyan")
         ),
-
         row=2,
         col=2
     )
 
     fig.add_trace(
-
         go.Scatter(
             x=df["Date"],
             y=df["Active_Incidents"],
-            name="Incidents"
+            mode="lines+markers",
+            name="Incidents",
+            line=dict(color="magenta")
         ),
-
         row=3,
         col=1
     )
 
     fig.add_trace(
-
         go.Scatter(
             x=df["Date"],
             y=df["Security_Posture_Score"],
-            name="Posture"
+            mode="lines",
+            name="Security Posture",
+            line=dict(color="lime")
         ),
-
         row=3,
         col=2
     )
 
     fig.update_layout(
+        title={
+            "text": "🛡️ SentinelAI Cybersecurity Intelligence Dashboard",
+            "x": 0.5
+        },
 
-        height=950,
-        width=1150,
+        template="plotly_dark",
 
-        title=
-        "SentinelAI Cybersecurity Intelligence Dashboard",
+        height=1000,
+        width=1300,
 
-        template="plotly_white"
+        legend=dict(
+            orientation="h",
+            y=1.08
+        ),
 
+        margin=dict(
+            t=120,
+            l=40,
+            r=40,
+            b=40
+        )
     )
 
     return fig
+
+
 
 # ============================================================
 # AGENT STATE
