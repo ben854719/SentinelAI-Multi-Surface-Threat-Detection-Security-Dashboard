@@ -910,29 +910,69 @@ async function runInvestigation() {
     }
 }
 
-function speakResponse() {
+let speechChunks = [];
+let speechIndex = 0;
+let currentSpeech = null;
 
-    const text =
-        document.getElementById("response").innerText;
+function speakResponse() {
 
     if (!("speechSynthesis" in window)) {
         alert("Speech is not supported in this browser.");
         return;
     }
 
-    speechSynthesis.cancel();
+    const text = document.getElementById("response")
+        .innerText
+        .replace(/[#*]/g, "")
+        .trim();
 
-    const utterance =
-        new SpeechSynthesisUtterance(text);
+    if (!text || text === "Awaiting investigation...") {
+        alert("Please run an investigation first.");
+        return;
+    }
 
-    utterance.rate = 1;
-    utterance.pitch = 1;
+    window.speechSynthesis.cancel();
 
-    speechSynthesis.speak(utterance);
+    speechChunks = text.match(/[\s\S]{1,180}/g) || [];
+    speechIndex = 0;
+
+    speakNextChunk();
 }
 
-</script>
+function speakNextChunk() {
 
-</body>
-</html>
-""")
+    if (speechIndex >= speechChunks.length) {
+        currentSpeech = null;
+        return;
+    }
+
+    currentSpeech = new SpeechSynthesisUtterance(
+        speechChunks[speechIndex]
+    );
+
+    currentSpeech.lang = "en-US";
+    currentSpeech.rate = 0.95;
+    currentSpeech.pitch = 1;
+    currentSpeech.volume = 1;
+
+    currentSpeech.onend = function() {
+        speechIndex++;
+        speakNextChunk();
+    };
+
+    currentSpeech.onerror = function(event) {
+        if (event.error !== "interrupted" && event.error !== "canceled") {
+            console.error("Speech error:", event.error);
+            alert("Speech playback failed: " + event.error);
+        }
+    };
+
+    window.speechSynthesis.speak(currentSpeech);
+}
+
+function stopResponse() {
+    window.speechSynthesis.cancel();
+    speechChunks = [];
+    speechIndex = 0;
+    currentSpeech = null;
+}
