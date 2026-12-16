@@ -433,7 +433,10 @@ def dashboard_step(state):
 def analysis_step(state):
 
     prompt = f"""
-You are SentinelAI.
+You are SentinelAI, a cybersecurity analysis assistant.
+
+User investigation request:
+{state["input"]}
 
 Metrics:
 {json.dumps(state['metrics'], indent=2, default=str)}
@@ -444,50 +447,44 @@ Risk:
 Anomalies:
 {json.dumps(state['anomalies'], indent=2, default=str)}
 
-Provide:
+The data is simulated for demonstration purposes.
 
+Provide:
 1. Threat Assessment
-2. Root Cause
+2. Root Cause: distinguish evidence from hypotheses
 3. Risk Severity
 4. Recommended Actions
 5. Executive Summary
 """
 
     try:
+        result = llm.invoke(prompt)
 
-        result = llm.invoke(
-            prompt
-        )
+        content = result.content
 
-      content = result.content
+        if isinstance(content, str):
+            analysis = content
 
-if isinstance(content, str):
-    analysis = content
+        elif isinstance(content, list):
+            analysis = "\n".join(
+                item.get("text", "")
+                for item in content
+                if isinstance(item, dict)
+                and item.get("type") == "text"
+            )
 
-elif isinstance(content, list):
-    analysis = "\n".join(
-        str(item.get("text", ""))
-        for item in content
-        if isinstance(item, dict)
-        and item.get("type") == "text"
-    )
+        else:
+            analysis = str(content)
 
-else:
-    analysis = str(content)
+        if not analysis.strip():
+            analysis = "Analysis Failed: Empty Gemini response"
 
     except Exception as e:
-
-        analysis = (
-            f"Analysis Failed: {e}"
-        )
+        analysis = f"Analysis Failed: {e}"
 
     return {
-
-        "analysis":
-            analysis
-
+        "analysis": analysis
     }
-
 
 # ============================================================
 # AGENT 6
