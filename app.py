@@ -778,15 +778,23 @@ def run_agent(data: dict):
 
     })
 
-    result["base64_report"] = encode_report(result)
+      result["base64_report"] = encode_report(result)
 
     trace_run(prompt, result)
 
-    return result
+    response_data = {
+        "analysis": result.get("analysis", ""),
+        "decision": result.get("decision", ""),
+        "metrics": result.get("metrics", {}),
+        "action_report": result.get("action_report", "")
+    }
 
-# ============================================================
-# AGENT UI
-# ============================================================
+    return JSONResponse(
+        content=json.loads(
+            json.dumps(response_data, default=str)
+        )
+    )
+
 # ============================================================
 # AGENT UI
 # ============================================================
