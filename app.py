@@ -459,9 +459,21 @@ Provide:
             prompt
         )
 
-        analysis = (
-            result.content
-        )
+      content = result.content
+
+if isinstance(content, str):
+    analysis = content
+
+elif isinstance(content, list):
+    analysis = "\n".join(
+        str(item.get("text", ""))
+        for item in content
+        if isinstance(item, dict)
+        and item.get("type") == "text"
+    )
+
+else:
+    analysis = str(content)
 
     except Exception as e:
 
@@ -476,6 +488,7 @@ Provide:
 
     }
 
+
 # ============================================================
 # AGENT 6
 # DECISION
@@ -483,33 +496,38 @@ Provide:
 
 def decision_step(state):
 
-    text = (
-        state["analysis"]
-        .lower()
-    )
+    analysis = state.get("analysis", "")
 
-    if (
+    # Convert analysis to text safely
+    if isinstance(analysis, list):
+        text = " ".join(
+            str(item.get("text", item))
+            if isinstance(item, dict)
+            else str(item)
+            for item in analysis
+        ).lower()
 
-        "critical" in text
-        or
-        "breach" in text
-        or
-        "high" in text
-
-    ):
-
-        decision = (
-            "Escalate to SOC Team"
-        )
+    elif isinstance(analysis, str):
+        text = analysis.lower()
 
     else:
+        text = str(analysis).lower()
 
-        decision = (
-            "Continue Monitoring"
-        )
+    # Check whether Gemini analysis failed
+    if "analysis failed:" in text:
+        decision = "Analysis Failed - Review Required"
+
+    elif (
+        "critical" in text
+        or "breach" in text
+        or "high" in text
+    ):
+        decision = "Escalate to SOC Team"
+
+    else:
+        decision = "Continue Monitoring"
 
     return {
-
         "decision": decision
     }
 
