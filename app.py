@@ -823,31 +823,17 @@ def run_agent(data: dict):
 
 @app.get("/agent-ui")
 def agent_ui():
-
     return HTMLResponse("""
 <html>
 
 <body style="font-family:Arial;padding:20px;">
 
 <h2>🛡️ SentinelAI Investigation Console</h2>
-
-<p>
-Welcome to SentinelAI. Enter a cybersecurity investigation
-request below and run a full analysis.
-</p>
-
-<textarea
-    id="prompt"
-    rows="6"
-    style="width:100%;"
-    placeholder="Example: Analyze phishing trends and identify highest risks">
-</textarea>
-
-<br><br>
-
-<button onclick="runInvestigation()">
-    Run Full Investigation
-</button>
+...
+async function runInvestigation() {
+...
+fetch("/agent", {
+...
 
 <button onclick="speakResponse()">
       Speak Response
