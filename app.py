@@ -787,23 +787,45 @@ def run_agent(data: dict):
 # ============================================================
 # AGENT UI
 # ============================================================
+# ============================================================
+# AGENT UI
+# ============================================================
 
 @app.get("/agent-ui")
 def agent_ui():
+
     return HTMLResponse("""
 <html>
+<head>
+    <title>SentinelAI Investigation Console</title>
+</head>
 
 <body style="font-family:Arial;padding:20px;">
 
 <h2>🛡️ SentinelAI Investigation Console</h2>
-...
-async function runInvestigation() {
-...
-fetch("/agent", {
-...
 
-<button onclick="speakResponse()">
-      Speak Response
+<p>
+Welcome to SentinelAI. Enter a cybersecurity investigation
+request below and run a full analysis.
+</p>
+
+<h3>Cybersecurity Investigation</h3>
+
+<textarea
+    id="prompt"
+    rows="6"
+    style="width:100%;box-sizing:border-box;"
+    placeholder="Example: Analyze phishing activity">
+</textarea>
+
+<br><br>
+
+<button type="button" onclick="runInvestigation()">
+    Run Full Investigation
+</button>
+
+<button type="button" onclick="speakResponse()">
+    🔊 Speak Response
 </button>
 
 <br><br>
@@ -813,31 +835,55 @@ fetch("/agent", {
             border:1px solid #ccc;
             padding:15px;
             min-height:200px;">
+
 Awaiting investigation...
+
 </div>
 
 <script>
 
 async function runInvestigation() {
 
-    const prompt =
-        document.getElementById("prompt").value;
+    const prompt = document.getElementById("prompt").value.trim();
+    const output = document.getElementById("response");
 
-    const response =
-        await fetch("/agent", {
+    if (!prompt) {
+        output.innerText = "Please enter an investigation request.";
+        return;
+    }
+
+    output.innerText = "SentinelAI is investigating...";
+
+    try {
+
+        const response = await fetch("/agent", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-             body: JSON.stringify({
+            body: JSON.stringify({
                 prompt: prompt
             })
         });
 
-    const data = await response.json();
+        const data = await response.json();
 
-    document.getElementById("response").innerText =
-        JSON.stringify(data, null, 2);
+        if (!response.ok) {
+            throw new Error(
+                JSON.stringify(data)
+            );
+        }
+
+        output.innerText =
+            data.analysis ||
+            JSON.stringify(data, null, 2);
+
+    } catch (error) {
+
+        output.innerText =
+            "Investigation failed: " + error.message;
+
+    }
 }
 
 function speakResponse() {
@@ -845,8 +891,18 @@ function speakResponse() {
     const text =
         document.getElementById("response").innerText;
 
+    if (!("speechSynthesis" in window)) {
+        alert("Speech is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
     const utterance =
         new SpeechSynthesisUtterance(text);
+
+    utterance.rate = 1;
+    utterance.pitch = 1;
 
     speechSynthesis.speak(utterance);
 }
@@ -854,6 +910,5 @@ function speakResponse() {
 </script>
 
 </body>
-
 </html>
 """)
