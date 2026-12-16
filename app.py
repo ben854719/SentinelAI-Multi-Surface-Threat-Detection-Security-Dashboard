@@ -436,13 +436,13 @@ def analysis_step(state):
 You are SentinelAI.
 
 Metrics:
-{json.dumps(state['metrics'], indent=2)}
+{json.dumps(state['metrics'], indent=2, default=str)}
 
 Risk:
-{json.dumps(state['risk'], indent=2)}
+{json.dumps(state['risk'], indent=2, default=str)}
 
 Anomalies:
-{json.dumps(state['anomalies'], indent=2)}
+{json.dumps(state['anomalies'], indent=2, default=str)}
 
 Provide:
 
