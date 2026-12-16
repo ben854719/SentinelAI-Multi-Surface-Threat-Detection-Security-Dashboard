@@ -1,7 +1,6 @@
 import plotly.graph_objects as go
 import numpy as np
 
-
 def create_threat_sphere():
 
     fig = go.Figure()
