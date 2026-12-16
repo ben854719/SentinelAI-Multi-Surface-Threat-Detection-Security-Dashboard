@@ -759,15 +759,17 @@ def dashboard():
 # AGENT API
 # ============================================================
 
+# ============================================================
+# AGENT API
+# ============================================================
+
 @app.post("/agent")
 def run_agent(data: dict):
 
     prompt = data.get("prompt", "")
 
     result = agent_app.invoke({
-
         "input": prompt,
-
         "metrics": {},
         "anomalies": {},
         "risk": {},
@@ -775,10 +777,9 @@ def run_agent(data: dict):
         "analysis": "",
         "decision": "",
         "action_report": ""
-
     })
 
-      result["base64_report"] = encode_report(result)
+    result["base64_report"] = encode_report(result)
 
     trace_run(prompt, result)
 
