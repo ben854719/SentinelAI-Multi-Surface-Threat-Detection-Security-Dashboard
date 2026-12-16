@@ -683,39 +683,6 @@ def home():
     </a>
     """)
 
-@app.get("/agent-ui")
-def agent_ui():
-
-    return HTMLResponse("""
-    <html>
-    <body>
-
-    <h2>
-    SentinelAI Investigation Console
-    </h2>
-
-    <form method="post"
-          action="/agent-ui">
-
-    <textarea
-        name="prompt"
-        rows="4"
-        style="width:100%;">
-    </textarea>
-
-    <br><br>
-
-    <button>
-    Run Full Investigation
-    </button>
-
-    </form>
-
-    </body>
-    </html>
-    """)
-
-
 # ==================================================
 # MCP Server Endpoint.
 # ==================================================
