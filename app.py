@@ -976,3 +976,10 @@ function stopResponse() {
     speechIndex = 0;
     currentSpeech = null;
 }
+
+</script>
+
+</body>
+</html>
+""")
+
