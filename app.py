@@ -793,40 +793,27 @@ def dashboard():
 # ============================================================
 
 @app.post("/agent")
-def run_agent(
-    prompt: str = Body(...)
-):
+def run_agent(data: dict):
+
+    prompt = data.get("prompt", "")
 
     result = agent_app.invoke({
 
         "input": prompt,
 
         "metrics": {},
-
         "anomalies": {},
-
         "risk": {},
-
         "dashboard_html": "",
-
         "analysis": "",
-
         "decision": "",
-
         "action_report": ""
 
     })
 
-    result[
-        "base64_report"
-    ] = encode_report(
-        result
-    )
+    result["base64_report"] = encode_report(result)
 
-    trace_run(
-        prompt,
-        result
-    )
+    trace_run(prompt, result)
 
     return result
 
@@ -863,7 +850,7 @@ request below and run a full analysis.
 </button>
 
 <button onclick="speakResponse()">
-    🔊 Speak Response
+      Speak Response
 </button>
 
 <br><br>
@@ -889,7 +876,9 @@ async function runInvestigation() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(prompt)
+             body: JSON.stringify({
+                prompt: prompt
+            })
         });
 
     const data = await response.json();
