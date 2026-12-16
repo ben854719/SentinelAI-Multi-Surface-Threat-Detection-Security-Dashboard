@@ -120,9 +120,20 @@ SentinelAI implements fallback logic to ensure reliable threat analysis and inci
 
 SentinelAI uses LangSmith to provide comprehensive observability, tracing, and evaluation for its AI-powered security workflows. LangSmith tracks every agent decision, tool invocation, and workflow execution across phishing detection, financial anomaly analysis, threat correlation, and incident investigations, enabling complete visibility into the system's behaviour. Detailed traces help identify performance bottlenecks, debugging issues, and workflow failures, while evaluation metrics measure response quality, threat detection accuracy, and overall agent effectiveness. This observability layer ensures that SentinelAI's AI agents remain reliable, transparent, and continuously optimised for cybersecurity operations.
 
-## Function of the Agent:
+## AI-Powered Cybersecurity Investigation Console:
 
-- The word is analyze to function the AI agent (Gemini 3.6 flash) for the website.
+SentinelAI features an AI-powered investigation console enabling users to submit natural-language cybersecurity queries and generate structured security assessments.
+
+## Key Investigation Functions:
+
+- **Comprehensive Investigation:** Conduct cybersecurity risk assessments and recommend five priority actions.
+- **Threat Correlation:** Explore relationships between phishing activity, financial risk and security incidents.
+- **Executive Reporting:** Generate cybersecurity reports summarising risk severity, key findings and recommended actions.
+- **Phishing Analysis:** Analyse phishing activity, assess potential threats and recommend preventive measures.
+
+## Text and Voice Responses:
+
+The console generates AI-assisted cybersecurity reports that users can read directly or listen to using the integrated **Speak Response** feature, improving accessibility and the overall user experience.
 
 ## How This Fits the Project:
 
