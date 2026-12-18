@@ -135,9 +135,9 @@ SentinelAI features an AI-powered investigation console enabling users to submit
 
 1- Conduct a full cybersecurity risk assessment and recommend five priority actions.
 
-2 - Identify relationships between phishing activity, financial risk and security incidents.
+2- Identify relationships between phishing activity, financial risk and security incidents.
 
-3.  Generate an executive cybersecurity report with risk severity, key findings and recommended actions.
+3- Generate an executive cybersecurity report with risk severity, key findings and recommended actions.
 
 4- Analyze phishing activity
 
