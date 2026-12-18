@@ -124,12 +124,22 @@ SentinelAI uses LangSmith to provide comprehensive observability, tracing, and e
 
 SentinelAI features an AI-powered investigation console enabling users to submit natural-language cybersecurity queries and generate structured security assessments.
 
-## Key Investigation Functions for the agent console:
+## Key Investigation Function of the agent console:
 
 - **Comprehensive Investigation:** Conduct cybersecurity risk assessments and recommend five priority actions.
 - **Threat Correlation:** Explore relationships between phishing activity, financial risk and security incidents.
 - **Executive Reporting:** Generate cybersecurity reports summarising risk severity, key findings and recommended actions.
 - **Phishing Analysis:** Analyse phishing activity, assess potential threats and recommend preventive measures.
+
+## Key words to function the agent:
+
+1- Conduct a full cybersecurity risk assessment and recommend five priority actions.
+
+2 - Identify relationships between phishing activity, financial risk and security incidents.
+
+3.  Generate an executive cybersecurity report with risk severity, key findings and recommended actions.
+
+4- Analyze phishing activity
 
 ## Text and Voice Responses:
 
