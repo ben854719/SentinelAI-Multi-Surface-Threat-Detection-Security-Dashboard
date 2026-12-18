@@ -124,15 +124,12 @@ SentinelAI uses LangSmith to provide comprehensive observability, tracing, and e
 
 SentinelAI features an AI-powered investigation console enabling users to submit natural-language cybersecurity queries and generate structured security assessments.
 
-## Key words to function the agent:
+## To use the AI Agent Console on the Render-hosted website, you can try the following prompts:
 
-1- Conduct a full cybersecurity risk assessment and recommend five priority actions.
-
-2- Identify relationships between phishing activity, financial risk and security incidents.
-
-3- Generate an executive cybersecurity report with risk severity, key findings and recommended actions.
-
-4- Analyze phishing activity
+1.	Comprehensive Risk Assessment: Conduct a full cybersecurity risk assessment and recommend five priority actions.
+2.	Threat Correlation: Identify relationships between phishing activity, financial risk, and security incidents.
+3.	Executive Cybersecurity Report: Generate an executive cybersecurity report outlining risk severity, key findings, and recommended actions.
+4.	Phishing Analysis: Analyse phishing activity and identify potential security threats.
 
 ## Text and Voice Responses:
 
