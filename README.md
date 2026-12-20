@@ -16,7 +16,7 @@ The 3D dashboard a responsive, real-time cybersecurity monitoring platform that 
 
 The application will use Plotly to provide  a real-time view of cybersecurity and financial risk by monitoring phishing emails, suspicious transactions, device vulnerabilities, website security issues, and active security incidents. Through interactive charts, KPI cards, risk scores, and threat analytics, users can track key metrics such as Threat Detection Rate, Phishing Attempts Blocked, Financial Risk Score, Security Posture Score, Vulnerabilities Detected, MTTD, and MTTR. The dashboard enables users to visualize trends, investigate threats, and gain actionable insights from a single unified security platform.
 
-## Chain, LangGraph & LangSmith:
+## LangChain, LangGraph & LangSmith:
 
 SentinelAI leverages LangChain, LangGraph, and LangSmith to power its agentic AI workflows and autonomous threat investigation capabilities. LangChain orchestrates interactions between large language models, security tools, and external data sources, while LangGraph manages multi-step security workflows such as phishing analysis, fraud investigation, threat correlation, and incident response. LangSmith provides observability, debugging, evaluation, and performance monitoring for AI agents, enabling continuous improvement of threat detection accuracy and workflow reliability. Together, these technologies allow SentinelAI to automate security investigations, correlate threats across emails, financial accounts, devices, and websites, and generate intelligent, context-aware security recommendations through a scalable AI-driven architecture.
 
